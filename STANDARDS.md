@@ -9,16 +9,30 @@
 ## 1. REPOSITORY STANDARDS
 
 ### Required Files (Every Repo)
-| File | Purpose | Template |
-|------|---------|----------|
-| `README.md` | Project overview, usage, links | [README Template](./templates/README.md) |
-| `LICENSE` | MIT OR Apache-2.0 | [LICENSE](./templates/LICENSE) |
-| `.gitignore` | Exclude build artifacts, secrets, IDE | [.gitignore](./templates/.gitignore) |
-| `.env.example` | Document all env vars | [.env.example](./templates/.env.example) |
-| `CONTRIBUTING.md` | Contribution guide | [CONTRIBUTING.md](./templates/CONTRIBUTING.md) |
-| `CHANGELOG.md` | Keep a changelog | [CHANGELOG.md](./templates/CHANGELOG.md) |
-| `.github/workflows/ci.yml` | CI/CD pipeline | [CI Template](./templates/ci.yml) |
-| `.github/dependabot.yml` | Dependency updates | [Dependabot](./templates/dependabot.yml) |
+- `README.md`
+  - Purpose: Project overview, usage, links
+  - Template: [README Template](./templates/README.md)
+- `LICENSE`
+  - Purpose: MIT OR Apache-2.0
+  - Template: [LICENSE](./templates/LICENSE)
+- `.gitignore`
+  - Purpose: Exclude build artifacts, secrets, IDE
+  - Template: [.gitignore](./templates/.gitignore)
+- `.env.example`
+  - Purpose: Document all env vars
+  - Template: [.env.example](./templates/.env.example)
+- `CONTRIBUTING.md`
+  - Purpose: Contribution guide
+  - Template: [CONTRIBUTING.md](./templates/CONTRIBUTING.md)
+- `CHANGELOG.md`
+  - Purpose: Keep a changelog
+  - Template: [CHANGELOG.md](./templates/CHANGELOG.md)
+- `.github/workflows/ci.yml`
+  - Purpose: CI/CD pipeline
+  - Template: [CI Template](./templates/ci.yml)
+- `.github/dependabot.yml`
+  - Purpose: Dependency updates
+  - Template: [Dependabot](./templates/dependabot.yml)
 
 ### Optional Files
 | File | When Required |
@@ -114,14 +128,24 @@ MIT OR Apache-2.0
 ```
 
 ### Badge Standards
-| Type | Style | Example |
-|------|-------|---------|
-| Status | `flat-square` | `![Active](https://img.shields.io/badge/Active-22c55e?style=flat-square)` |
-| Version | `flat-square` | `![v0.1.0](https://img.shields.io/badge/v0.1.0-000?style=flat-square)` |
-| License | `flat-square` | `![MIT](https://img.shields.io/badge/MIT-000?style=flat-square)` |
-| Rust | `flat-square` | `![Rust](https://img.shields.io/badge/Rust-000?style=flat-square&logo=rust)` |
-| Tauri | `flat-square` | `![Tauri 2](https://img.shields.io/badge/Tauri_2-000?style=flat-square&logo=tauri)` |
-| Nocta | Custom | `![Nocta](https://img.shields.io/badge/Nocta-Dark_Only-000?style=flat-square)` |
+- **Status**
+  - Style: `flat-square`
+  - Example: `![Active](https://img.shields.io/badge/Active-22c55e?style=flat-square)`
+- **Version**
+  - Style: `flat-square`
+  - Example: `![v0.1.0](https://img.shields.io/badge/v0.1.0-000?style=flat-square)`
+- **License**
+  - Style: `flat-square`
+  - Example: `![MIT](https://img.shields.io/badge/MIT-000?style=flat-square)`
+- **Rust**
+  - Style: `flat-square`
+  - Example: `![Rust](https://img.shields.io/badge/Rust-000?style=flat-square&logo=rust)`
+- **Tauri**
+  - Style: `flat-square`
+  - Example: `![Tauri 2](https://img.shields.io/badge/Tauri_2-000?style=flat-square&logo=tauri)`
+- **Nocta**
+  - Style: Custom
+  - Example: `![Nocta](https://img.shields.io/badge/Nocta-Dark_Only-000?style=flat-square)`
 
 ### Colors
 | Role | Hex | Usage |

@@ -30,8 +30,8 @@ Unified documentation, code, and branding standards for all earnerbaymalay proje
 
 ```
 standards/
-├── STANDARDS.md              # Full standards document
-├── templates/                # Template files
+├── STANDARDS.md
+├── templates/
 │   ├── README.md
 │   ├── LICENSE
 │   ├── .gitignore
@@ -40,20 +40,20 @@ standards/
 │   ├── CHANGELOG.md
 │   ├── ci.yml
 │   └── dependabot.yml
-├── scripts/                  # Automation scripts
-│   ├── pre-commit            # Unix pre-commit hook
-│   ├── pre-commit.cmd        # Windows pre-commit hook
-│   ├── commit-msg            # Unix commit-msg hook
-│   ├── commit-msg.cmd        # Windows commit-msg hook
-│   ├── pre-push              # Unix pre-push hook
-│   ├── pre-push.cmd          # Windows pre-push hook
-│   ├── install-hooks.sh      # Unix hook installer
-│   ├── install-hooks.cmd     # Windows hook installer
-│   ├── install-hooks.ps1     # PowerShell hook installer
-│   ├── audit-repo.sh         # Unix audit script
-│   ├── audit-repo.cmd        # Windows audit script
-│   └── audit-repo.ps1        # PowerShell audit script
-└── templates/                # Template files
+├── scripts/
+│   ├── pre-commit
+│   ├── pre-commit.cmd
+│   ├── commit-msg
+│   ├── commit-msg.cmd
+│   ├── pre-push
+│   ├── pre-push.cmd
+│   ├── install-hooks.sh
+│   ├── install-hooks.cmd
+│   ├── install-hooks.ps1
+│   ├── audit-repo.sh
+│   ├── audit-repo.cmd
+│   └── audit-repo.ps1
+└── templates/
     ├── README.md
     ├── LICENSE
     ├── .gitignore
@@ -63,6 +63,23 @@ standards/
     ├── ci.yml
     └── dependabot.yml
 ```
+
+- `STANDARDS.md` — Full standards document
+- `templates/` — Template files
+- `scripts/` — Automation scripts
+- `scripts/pre-commit` — Unix pre-commit hook
+- `scripts/pre-commit.cmd` — Windows pre-commit hook
+- `scripts/commit-msg` — Unix commit-msg hook
+- `scripts/commit-msg.cmd` — Windows commit-msg hook
+- `scripts/pre-push` — Unix pre-push hook
+- `scripts/pre-push.cmd` — Windows pre-push hook
+- `scripts/install-hooks.sh` — Unix hook installer
+- `scripts/install-hooks.cmd` — Windows hook installer
+- `scripts/install-hooks.ps1` — PowerShell hook installer
+- `scripts/audit-repo.sh` — Unix audit script
+- `scripts/audit-repo.cmd` — Windows audit script
+- `scripts/audit-repo.ps1` — PowerShell audit script
+- `templates/` — Template files
 
 ## Usage
 
