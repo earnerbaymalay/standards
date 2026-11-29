@@ -90,10 +90,10 @@ fi
 
 log_info "Checking branding..."
 
-# Branding
-check_warn "Nocta accent present in README" "grep -q 'd4a843' README.md"
+# Branding - CyberSecure: cyan accent #569cd6
+check_warn "CyberSecure accent present in README" "grep -q '569cd6' README.md"
 check_warn "Flat-square badges used" "grep -q 'flat-square' README.md"
-check_warn "Nocta theme mentioned" "grep -qi 'nocta' README.md"
+check_warn "CyberSecure theme mentioned" "grep -qi 'cybersecure' README.md"
 
 log_info "Checking git hooks..."
 

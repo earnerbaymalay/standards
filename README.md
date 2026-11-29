@@ -1,3 +1,14 @@
+---
+project: "00"
+title: "Project Standards"
+status: "active"
+phase: "phase-1"
+tags: ["meta","planning","standards","project-standards"]
+depends-on: []
+created: "2026-11-24"
+updated: "2026-11-26"
+---
+
 # Project Standards
 
 Unified documentation, code, and branding standards for all earnerbaymalay projects.

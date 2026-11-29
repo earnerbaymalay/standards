@@ -1,7 +1,7 @@
 # PROJECT STANDARDS — Unified Documentation & Code Standards
 
 **Organization:** earnerbaymalay  
-**Brand:** Nocta (Dark-only, Geist/Geist Mono, Amber `#d4a843`)  
+**Brand:** CyberSecure (Dark cyber theme, JetBrains Mono, Cyan `#569cd6`)  
 **Philosophy:** Local-first, zero cloud deps, dogfood everything, reuse aggressively, document as you go, no timeframes
 
 ---
@@ -37,7 +37,7 @@
 # Project Name
 
 <div align="center">
-  <!-- Nocta badges: dark-only, amber accent -->
+  <!-- CyberSecure badges: dark cyber, cyan accent -->
 </div>
 
 ---
@@ -109,28 +109,28 @@ MIT OR Apache-2.0
 ---
 
 <div align="center">
-  <!-- Footer: Nocta branding, deployment info -->
+  <!-- Footer: CyberSecure branding, deployment info -->
 </div>
 ```
 
 ### Badge Standards
 | Type | Style | Example |
 |------|-------|---------|
-| Status | `flat-square` | `![Active](https://img.shields.io/badge/Active-22c55e?style=flat-square)` |
+| Status | `flat-square` | `![Active](https://img.shields.io/badge/Active-569cd6?style=flat-square)` |
 | Version | `flat-square` | `![v0.1.0](https://img.shields.io/badge/v0.1.0-000?style=flat-square)` |
 | License | `flat-square` | `![MIT](https://img.shields.io/badge/MIT-000?style=flat-square)` |
 | Rust | `flat-square` | `![Rust](https://img.shields.io/badge/Rust-000?style=flat-square&logo=rust)` |
 | Tauri | `flat-square` | `![Tauri 2](https://img.shields.io/badge/Tauri_2-000?style=flat-square&logo=tauri)` |
-| Nocta | Custom | `![Nocta](https://img.shields.io/badge/Nocta-Dark_Only-000?style=flat-square)` |
+| CyberSecure | Custom | `![CyberSecure](https://img.shields.io/badge/CyberSecure-Dark_Cyber-000?style=flat-square)` |
 
 ### Colors
 | Role | Hex | Usage |
 |------|-----|-------|
 | Void | `#000000` | Background |
 | Void Elevated | `#0a0a0a` | Cards |
-| FG | `#fafafa` | Primary text |
-| FG Muted | `#a3a3a3` | Secondary text |
-| Accent | `#d4a843` | **Primary brand** |
+| FG | `#e0e0e0` | Primary text |
+| FG Muted | `#666666` | Secondary text |
+| Accent | `#569cd6` | **Primary brand** - Cyan |
 | Success | `#22c55e` | Active/valid |
 | Error | `#dc2626` | Failed/invalid |
 | Warning | `#f59e0b` | Pending |
@@ -243,9 +243,9 @@ strategy:
 ## 5. BRANDING CHECKLIST
 
 Every project must have:
-- [ ] Nocta dark-only theme
-- [ ] Geist / Geist Mono fonts
-- [ ] Amber `#d4a843` accent
+- [ ] CyberSecure dark theme
+- [ ] JetBrains Mono fonts
+- [ ] Cyan `#569cd6` accent
 - [ ] Badges in `flat-square` style
 - [ ] Dark-mode only (no light mode)
 - [ ] Consistent footer with brand
@@ -265,7 +265,7 @@ Run `./scripts/audit-repo.sh <path>` to check compliance.
 ✅ CONTRIBUTING.md exists
 ✅ CHANGELOG.md exists
 ✅ CI workflow exists
-✅ Nocta branding present
+✅ CyberSecure branding present
 ✅ Badges use flat-square
 ✅ Conventional commits enforced
 ⚠️  Missing ARCHITECTURE.md
