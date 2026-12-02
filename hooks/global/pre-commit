@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+STAGED_FILES="$(git diff --cached --name-only --diff-filter=ACM)"
+
+# 1. Block direct commits to main/master when inside ai-cli-work
+if [[ "$REPO_ROOT" == *"ai-cli-work"* ]] && [[ "$BRANCH" == "main" || "$BRANCH" == "master" ]]; then
+  echo "[GATE BLOCKED] Direct commits to '$BRANCH' inside ai-cli-work are forbidden."
+  echo "Create a branch first: git checkout -b ai/<agent>/<task-slug>"
+  exit 1
+fi
+
+[ -z "$STAGED_FILES" ] && exit 0
+
+# 2. Secret & Forbidden File Scanner
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks protect --staged --redact --verbose
+else
+  if git diff --cached | grep -E '(sk_live_[0-9a-zA-Z]{16,}|whsec_[0-9a-zA-Z]{16,}|ghp_[0-9a-zA-Z]{30,}|BEGIN (RSA|OPENSSH|EC) PRIVATE KEY)'; then
+    echo "[SECURITY GATE BLOCKED] Potential secret/key detected in staged diff!"
+    exit 1
+  fi
+fi
+
+if echo "$STAGED_FILES" | grep -E '^(\.claude/|\.cursor/|\.qwen/|\.vscode/|\.env($|\.))'; then
+  echo "[HYGIENE GATE BLOCKED] Forbidden local dotfile or .env staged for commit."
+  exit 1
+fi
+
+# 3. Language-Specific Syntax & Quality Checks
+if [ -f "$REPO_ROOT/Cargo.toml" ] || [ -f "$REPO_ROOT/src-tauri/Cargo.toml" ]; then
+  if echo "$STAGED_FILES" | grep -q '\.rs$'; then
+    MANIFEST=$([ -f "$REPO_ROOT/Cargo.toml" ] && echo "$REPO_ROOT/Cargo.toml" || echo "$REPO_ROOT/src-tauri/Cargo.toml")
+    cargo fmt --manifest-path "$MANIFEST" -- --check
+    cargo clippy --manifest-path "$MANIFEST" --all-targets -- -D warnings
+  fi
+fi
+
+if [ -f "$REPO_ROOT/package.json" ] && echo "$STAGED_FILES" | grep -qE '\.(ts|tsx|js|jsx)$'; then
+  if [ -f "$REPO_ROOT/tsconfig.json" ] && command -v npx >/dev/null 2>&1; then
+    (cd "$REPO_ROOT" && npx tsc --noEmit)
+  fi
+fi
+
+PY_FILES=$(echo "$STAGED_FILES" | grep '\.py$' || true)
+if [ -n "$PY_FILES" ]; then
+  PY_BIN=$(command -v python3 || command -v python || true)
+  if [ -n "$PY_BIN" ]; then
+    "$PY_BIN" -m py_compile $PY_FILES
+  fi
+  if command -v ruff >/dev/null 2>&1; then
+    ruff check $PY_FILES
+  fi
+fi
