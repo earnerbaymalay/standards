@@ -123,7 +123,7 @@ cp standards/templates/dependabot.yml /path/to/repo/.github/dependabot.yml
 
 ### Repository Requirements
 - [ ] README.md (Nocta branded)
-- [ ] LICENSE (MIT OR Apache-2.0)
+- [ ] LICENSE (Apache-2.0) and NOTICE
 - [ ] .gitignore
 - [ ] .env.example
 - [ ] CONTRIBUTING.md
