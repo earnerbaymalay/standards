@@ -14,7 +14,7 @@
 | `README.md` | Project overview, usage, links | [README Template](./templates/README.md) |
 | `LICENSE` | MIT OR Apache-2.0 | [LICENSE](./templates/LICENSE) |
 | `.gitignore` | Exclude build artifacts, secrets, IDE | [.gitignore](./templates/.gitignore) |
-| `.env.example` | Document all env vars | [.env.example](./templates/.env.example) |
+| `.env.example` | Document all env vars (only if the project reads any; remove it otherwise) | [.env.example](./templates/.env.example) |
 | `CONTRIBUTING.md` | Contribution guide | [CONTRIBUTING.md](./templates/CONTRIBUTING.md) |
 | `CHANGELOG.md` | Keep a changelog | [CHANGELOG.md](./templates/CHANGELOG.md) |
 | `.github/workflows/ci.yml` | CI/CD pipeline | [CI Template](./templates/ci.yml) |

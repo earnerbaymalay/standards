@@ -57,7 +57,7 @@ log_info "Checking required files..."
 check "README.md exists" "[ -f README.md ]"
 check "LICENSE exists" "[ -f LICENSE ]"
 check ".gitignore exists" "[ -f .gitignore ]"
-check ".env.example exists" "[ -f .env.example ]"
+check_warn ".env.example exists (only needed if the project reads env vars)" "[ -f .env.example ]"
 check "CONTRIBUTING.md exists" "[ -f CONTRIBUTING.md ]"
 check "CHANGELOG.md exists" "[ -f CHANGELOG.md ]"
 
