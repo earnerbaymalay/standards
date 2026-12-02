@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+MSG_FILE="$1"
+MSG="$(cat "$MSG_FILE")"
+FIRST_LINE="$(head -n 1 "$MSG_FILE")"
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+
+# Allow merge / revert commits
+if echo "$FIRST_LINE" | grep -qE '^(Merge |Revert )'; then
+  exit 0
+fi
+
+# 1. Enforce Conventional Commits
+if ! echo "$FIRST_LINE" | grep -qE '^(feat|fix|chore|docs|refactor|sec|test|ci|build|perf|style)(\([a-zA-Z0-9._/-]+\))?(!)?: .+'; then
+  echo "[COMMIT-MSG GATE BLOCKED] Commit subject must follow Conventional Commits:"
+  echo "  <type>[optional scope]: <description>"
+  echo "  Allowed types: feat, fix, chore, docs, refactor, sec, test, ci, build, perf, style"
+  exit 1
+fi
+
+# 2. Require AI-Agent trailer when committed from AI CLI WORK / ai-cli-work
+if [[ "$REPO_ROOT" == *"AI CLI WORK"* || "$REPO_ROOT" == *"ai-cli-work"* ]]; then
+  if ! echo "$MSG" | grep -qE '^AI-Agent:[[:space:]]+.+'; then
+    echo "[COMMIT-MSG GATE BLOCKED] Commits from AI CLI WORK must include an 'AI-Agent: <agent>' trailer."
+    exit 1
+  fi
+fi

@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+VAULT="${OBSIDIAN_VAULT_PATH:-$HOME/Desktop/AI CLI WORK/obsidian-vault}"
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+REPO_NAME="$(basename "$REPO_ROOT")"
+NOTE_PATH="$VAULT/Projects/${REPO_NAME}.md"
+LIVE_UPDATE="$VAULT/03_LIVE_UPDATE.md"
+
+TIMESTAMP="$(date '+%Y-%m-%d %H:%M')"
+BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+HASH="$(git rev-parse --short HEAD)"
+SUBJECT="$(git log -1 --pretty=%s)"
+STAT="$(git diff-tree --no-commit-id --shortstat -r HEAD | sed 's/^ //')"
+ORIGIN_TAG=$([[ "$REPO_ROOT" == *"AI CLI WORK"* || "$REPO_ROOT" == *"ai-cli-work"* ]] && echo "ai-cli-work" || echo "manual")
+
+if [ -f "$NOTE_PATH" ]; then
+  cat << EOF >> "$NOTE_PATH"
+- **$TIMESTAMP** | \`$ORIGIN_TAG\` | \`$BRANCH\` | \`$HASH\` — $SUBJECT _(${STAT:-no file diff})_
+EOF
+fi
+
+if [ -f "$LIVE_UPDATE" ]; then
+  cat << EOF >> "$LIVE_UPDATE"
+- **$TIMESTAMP** | \`$REPO_NAME\` | \`$BRANCH\` | \`$HASH\` — $SUBJECT _(${STAT:-no file diff})_
+EOF
+fi
