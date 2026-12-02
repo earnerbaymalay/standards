@@ -21,7 +21,7 @@ files = files.filter((f) => existsSync(join(root, f)) && statSync(join(root, f))
 const read = (f) => { try { return readFileSync(join(root, f), 'utf8'); } catch { return ''; } };
 const CODE = /\.(json|toml|ya?ml|sh|cmd|bat|ps1|mjs|cjs|js|ts|tsx|rs|py|cfg|ini)$/i;
 const TESTISH = /(^|\/)(__tests__|tests?|fixtures?|__mocks__|examples?)\/|\.(test|spec)\.[a-z]+$/i;
-const PLACEHOLDER = /^(you|me|u|user|username|name|example|builder|runner|palexus|vagrant|ubuntu|\w*user\w*)$/i;
+const PLACEHOLDER = /^(you|me|u|user|username|name|example|builder|runner|palexus|claude|en-us|vagrant|ubuntu|\w*user\w*)$/i;
 const escapes = (f, rel) => { const abs = resolve(root, dirname(f), rel); const r = relative(resolve(root), abs); return isAbsolute(rel) || r.startsWith('..') || isAbsolute(r); };
 const SELF = /(^|\/)(check-portability\.mjs|audit-repo[^/]*|STANDARDS\.md|README\.md)$/;
 
