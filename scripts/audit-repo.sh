@@ -112,6 +112,14 @@ check_warn "DECISIONS.md exists" "[ -f DECISIONS.md ]"
 check_warn "SPEC.md exists" "[ -f SPEC.md ]"
 check_warn "docs/ directory exists" "[ -d docs ]"
 
+log_info "Checking portability (STANDARDS.md section 7)..."
+PORT_SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/check-portability.mjs"
+if command -v node >/dev/null 2>&1 && [ -f "$PORT_SCRIPT" ]; then
+    if node "$PORT_SCRIPT" "$TARGET_DIR"; then ((PASS++)) || true; else ((FAIL++)) || true; fi
+else
+    log_warning "node not found: portability check skipped"; ((WARN++)) || true
+fi
+
 echo ""
 echo "========================================"
 echo "  Summary"

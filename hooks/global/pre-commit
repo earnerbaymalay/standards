@@ -14,6 +14,18 @@ fi
 
 [ -z "$STAGED_FILES" ] && exit 0
 
+# 1c. Portability standard (STANDARDS.md section 7): no user paths, no deps outside the repo
+PORT_CHECK=""
+for c in "$REPO_ROOT/scripts/check-portability.mjs" "${PALEXUS_STANDARDS:-$HOME/Desktop/AI CLI WORK/standards}/scripts/check-portability.mjs"; do
+  [ -f "$c" ] && PORT_CHECK="$c" && break
+done
+if [ -n "$PORT_CHECK" ] && [ -z "${SKIP_PORTABILITY:-}" ] && command -v node >/dev/null 2>&1; then
+  node "$PORT_CHECK" "$REPO_ROOT" --quiet || {
+    echo "[PORTABILITY GATE BLOCKED] Fix the FAIL lines above (see standards/STANDARDS.md section 7)."
+    exit 1
+  }
+fi
+
 # 2. Secret & Forbidden File Scanner
 if command -v gitleaks >/dev/null 2>&1; then
   gitleaks protect --staged --redact --verbose

@@ -19,6 +19,8 @@
 | `CHANGELOG.md` | Keep a changelog | [CHANGELOG.md](./templates/CHANGELOG.md) |
 | `.github/workflows/ci.yml` | CI/CD pipeline | [CI Template](./templates/ci.yml) |
 | `.github/dependabot.yml` | Dependency updates | [Dependabot](./templates/dependabot.yml) |
+| `scripts/prereqs.mjs` | Guided prerequisite check/installer (see §7) | [prereqs.mjs](./templates/scripts/prereqs.mjs) |
+| `.gitattributes` | `*.sh text eol=lf`, `*.cmd text eol=crlf` | - |
 
 ### Optional Files
 | File | When Required |
@@ -253,6 +255,25 @@ Every project must have:
 
 ---
 
+## 7. PORTABILITY & DISTRIBUTION (MANDATORY — everything here is built to be marketed and used by strangers)
+
+**Rule: a user must never need my filesystem layout, my sibling repos, my tools or my accounts.**
+
+| ID | Rule | Enforcement |
+| :-- | :-- | :-- |
+| P1 | No hard-coded user/home paths (`C:\Users\<name>`, `/home/<name>`, `/Users/<name>`) in code or config. Use env vars, `$HOME`, `%USERPROFILE%`, or paths relative to the script (`%~dp0`, `dirname "$0"`). | FAIL (code/config), warn (docs) |
+| P2 | No dependency that leaves the repo: no Cargo `path = "../x"`, npm `file:../x` / `link:../x` / `../` workspaces, pip `-e ../x`, go `replace => ../x`. Use a git, registry or vendored dependency. | FAIL |
+| P3 | Build/dev scripts must not reference sibling directories (`../x`) and must be self-locating (`cd "$(dirname "$0")"`, `cd /d "%~dp0"`). A build creates and uses its own output directory inside the repo. | warn |
+| P4 | Git dependencies pin a `tag` or `rev`, not a moving `branch`. | warn |
+| P5 | Every repo with a build manifest ships a **guided prerequisite script** `scripts/prereqs.mjs` (copy [templates/scripts/prereqs.mjs](./templates/scripts/prereqs.mjs), edit the `TOOLS` list). It detects what is missing, shows the exact per-OS install command, and asks before running it. `--check` = report only (CI), `--yes` = accept all, never installs without a human or `--yes`. | warn |
+| P6 | README has a **Prerequisites** section (tool, version, why) that points to the prereq script. | warn |
+| P7 | Applications commit `Cargo.lock` / `package-lock.json` for reproducible builds. | warn |
+| P8 | Build scripts (`build.sh` / `build.cmd`) call the prereq script first and, where choices exist (install vs skip optional tool, target, features), present numbered options instead of failing. Force `eol=lf` for `*.sh` via `.gitattributes`. | review |
+
+Check any repo: `node scripts/check-portability.mjs <repo> [--strict]` (exit 1 on FAIL; `--strict` also fails on warnings). It also runs from `scripts/audit-repo.sh` and from the global pre-commit hook on every commit (set `SKIP_PORTABILITY=1` only for an emergency).
+
+---
+
 ## 6. REPO AUDIT TOOL
 
 Run `./scripts/audit-repo.sh <path>` to check compliance.
@@ -274,4 +295,4 @@ Run `./scripts/audit-repo.sh <path>` to check compliance.
 
 ---
 
-*Standards version: 1.0.0 | Updated: 2026-11-26 | Maintainer: earnerbaymalay*
+*Standards version: 1.1.0 | Updated: 2026-12-02 | Maintainer: earnerbaymalay*
