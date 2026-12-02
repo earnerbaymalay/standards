@@ -5,9 +5,9 @@ REPO_ROOT="$(git rev-parse --show-toplevel)"
 BRANCH="$(git rev-parse --abbrev-ref HEAD)"
 STAGED_FILES="$(git diff --cached --name-only --diff-filter=ACM)"
 
-# 1. Block direct commits to main/master when inside ai-cli-work
-if [[ "$REPO_ROOT" == *"ai-cli-work"* ]] && [[ "$BRANCH" == "main" || "$BRANCH" == "master" ]]; then
-  echo "[GATE BLOCKED] Direct commits to '$BRANCH' inside ai-cli-work are forbidden."
+# 1. Block direct commits to main/master when inside AI CLI WORK or ai-cli-work
+if [[ "$REPO_ROOT" == *"AI CLI WORK"* || "$REPO_ROOT" == *"ai-cli-work"* ]] && [[ "$BRANCH" == "main" || "$BRANCH" == "master" ]]; then
+  echo "[GATE BLOCKED] Direct commits to '$BRANCH' inside AI CLI WORK are forbidden."
   echo "Create a branch first: git checkout -b ai/<agent>/<task-slug>"
   exit 1
 fi
@@ -47,10 +47,11 @@ fi
 PY_FILES=$(echo "$STAGED_FILES" | grep '\.py$' || true)
 if [ -n "$PY_FILES" ]; then
   PY_BIN=$(command -v python3 || command -v python || true)
-  if [ -n "$PY_BIN" ]; then
-    "$PY_BIN" -m py_compile $PY_FILES
-  fi
-  if command -v ruff >/dev/null 2>&1; then
-    ruff check $PY_FILES
-  fi
+  while IFS= read -r pyfile; do
+    [ -z "$pyfile" ] && continue
+    [ -n "$PY_BIN" ] && "$PY_BIN" -m py_compile "$pyfile"
+    if command -v ruff >/dev/null 2>&1; then
+      ruff check "$pyfile"
+    fi
+  done <<< "$PY_FILES"
 fi
