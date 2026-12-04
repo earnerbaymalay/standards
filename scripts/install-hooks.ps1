@@ -41,9 +41,9 @@ Write-Info "Verifying installation..."
 foreach ($hook in $hooks) {
     $dst = Join-Path $HOOKS_DIR $hook
     if (Test-Path $dst) {
-        Write-Success "$hook: installed"
+        Write-Success "${hook}: installed"
     } else {
-        Write-Error "$hook: missing"
+        Write-Error "${hook}: missing"
     }
 }
 

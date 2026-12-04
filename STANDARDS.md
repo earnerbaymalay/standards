@@ -12,15 +12,19 @@
 | File | Purpose | Template |
 |------|---------|----------|
 | `README.md` | Project overview, usage, links | [README Template](./templates/README.md) |
-| `LICENSE` | MIT OR Apache-2.0 | [LICENSE](./templates/LICENSE) |
+| `LICENSE` | Apache-2.0 (+ `NOTICE`) or `MIT OR Apache-2.0` | [LICENSE](./templates/LICENSE) |
 | `.gitignore` | Exclude build artifacts, secrets, IDE | [.gitignore](./templates/.gitignore) |
-| `.env.example` | Document all env vars | [.env.example](./templates/.env.example) |
+| `.env.example` | Document all env vars (only needed if the project reads env vars) | [.env.example](./templates/.env.example) |
 | `CONTRIBUTING.md` | Contribution guide | [CONTRIBUTING.md](./templates/CONTRIBUTING.md) |
 | `CHANGELOG.md` | Keep a changelog | [CHANGELOG.md](./templates/CHANGELOG.md) |
 | `.github/workflows/ci.yml` | CI/CD pipeline | [CI Template](./templates/ci.yml) |
 | `.github/dependabot.yml` | Dependency updates | [Dependabot](./templates/dependabot.yml) |
 | `scripts/prereqs.mjs` | Guided prerequisite check/installer (see §7) | [prereqs.mjs](./templates/scripts/prereqs.mjs) |
 | `.gitattributes` | `*.sh text eol=lf`, `*.cmd text eol=crlf` | - |
+
+> **Alignment Notes:**
+> - **Licensing:** `standards` itself and Palexus-branded repos use **Apache-2.0** paired with a root **`NOTICE`** file (see `./LICENSE` and `./NOTICE`). `templates/LICENSE` intentionally remains a dual `MIT OR Apache-2.0` template for downstream projects that opt for dual licensing.
+> - **README Header:** Use [templates/PALEXUS_README_HEADER.md](./templates/PALEXUS_README_HEADER.md) for current Palexus / Nocta (`#d4a843` amber) headers; [templates/README.md](./templates/README.md) preserves the legacy CyberSecure layout.
 
 ### Optional Files
 | File | When Required |
