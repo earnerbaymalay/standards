@@ -45,7 +45,7 @@ fi
 if [ -f "$REPO_ROOT/Cargo.toml" ] || [ -f "$REPO_ROOT/src-tauri/Cargo.toml" ]; then
   if echo "$STAGED_FILES" | grep -q '\.rs$'; then
     MANIFEST=$([ -f "$REPO_ROOT/Cargo.toml" ] && echo "$REPO_ROOT/Cargo.toml" || echo "$REPO_ROOT/src-tauri/Cargo.toml")
-    cargo fmt --manifest-path "$MANIFEST" -- --check
+    cargo fmt --all --manifest-path "$MANIFEST" -- --check
     cargo clippy --manifest-path "$MANIFEST" --all-targets -- -D warnings
   fi
 fi
